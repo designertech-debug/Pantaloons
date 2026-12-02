@@ -931,7 +931,7 @@ body.fsnoscroll{overflow:hidden}
 .ph .fstag{position:absolute;z-index:1;left:6px;top:6px}
 .wdhead{padding:24px var(--m) 0}
 .wdhead p{font-size:13.5px;line-height:1.45;color:#4a4642;margin-top:10px;max-width:34ch}
-.wdtools{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:18px}
+.wdtools{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-top:18px}
 .wdtools button{display:flex;align-items:center;gap:10px;min-height:64px;padding:12px;background:var(--grey);text-align:left}
 .wdtools button:active{background:#e9e6e1}
 .wdtools .ico{width:20px;height:20px}
@@ -1138,9 +1138,7 @@ body.fsnoscroll{overflow:hidden}
   <div class="center"><button class="btn" data-go="explore">See all styles</button></div>
 </section>
 
-<section class="sec" data-m="5 · Make it work together" id="fshome"></section>
-
-<section class="sec" data-m="5b · Still not sure what to wear?">
+<section class="sec" data-m="5 · Still not sure what to wear?">
   <div class="gut" style="padding-bottom:18px">
     <h2 class="disp">still not sure<br>what to wear?</h2>
     <p class="foldsub">Let us help you choose and style it.</p>
@@ -1319,7 +1317,6 @@ const initHome=()=>{
  if(!D[S.dtab])S.dtab='trend';
  drawD(S.dtab);$$('[data-act="dtab"]').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===S.dtab));
  $('#occ').innerHTML=OCC.map(([n,i,t])=>`<div class="ph tile t45${IM[i]?' img':''}" style="--c:${T[t]}${bgOf(i)}" data-go="shop-${slug(n)}" role="link"><span class="shot">Shot: ${n.toLowerCase()}</span><div class="lab"><b>${n} ${ico('arrow')}</b></div></div>`).join('');
- if($('#fshome'))$('#fshome').innerHTML=fsHomeH();
  drawL(S.ltab);$$('[data-act="ltab"]').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===S.ltab));
 };
 const setModeUI=()=>{$$('[data-act="mode"]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.mode));$$('[data-promise]').forEach(e=>e.textContent=promise())};
@@ -1351,7 +1348,7 @@ const pgProduct=id=>{const p=byId[id];if(!p)return pgError('This product is no l
  <div class="sizes" id="sizes">${sz.map(s=>`<button data-act="size" data-v="${s}"${s===oos?' disabled aria-label="'+s+', sold out"':''}${sz.length===1||s===S.sel?' class="on"':''}>${s}</button>`).join('')}</div><p class="errmsg" id="sizeErr" hidden>Choose a size to add this to your bag.</p>${sz.length>1?`<button class="szlink" data-act="szopen" data-id="${id}">${ico('ruler')}<span>See it in your size</span>${ico('arrow')}</button>`:''}
  <div class="ctarow"><button class="btn fill block" data-act="addbag" data-id="${id}">Add to bag</button><button class="btn sq${S.wish.has(id)?' on':''}" data-act="wish" data-id="${id}" aria-pressed="${S.wish.has(id)}" aria-label="${S.wish.has(id)?'Saved to your wardrobe':'Save to your wardrobe'}">${ico('hanger')}</button></div>
  <div class="ptools" role="group" aria-label="Try and style this piece"><button data-act="tryon" data-id="${id}">${ico('spark')}<span>AI Try-On</span></button><button data-act="szopen" data-id="${id}">${ico('ruler')}<span>See it in your size</span></button><button data-act="bot">${ico('chat')}<span>AI style assistant</span></button><button data-act="addwd" data-id="${id}" aria-pressed="${S.wish.has(id)}">${ico(S.wish.has(id)?'check':'hanger')}<span>${S.wish.has(id)?'In your wardrobe':'Add to wardrobe'}</span></button></div>
- <button class="fit" data-act="fsopen" data-v="pdp" data-id="${id}" style="margin:8px 0 0;width:100%"><div><b>Fashion Scroller</b><p>Mix it with ${P.filter(x=>x.g===p.g&&x.id!==id).length} pieces from our labels and partner brands</p></div>${ico('arrow')}</button>
+ 
  <div class="avail"><div>${ico('pin')}<span><b>In stock at Phoenix Palladium.</b> Pick up in 2 hrs or Reserve &amp; Try.</span></div><div>${ico('bag')}<span>2-hr delivery to Lower Parel. Free returns in store or from home.</span></div></div>
  <div class="acc"><details open><summary>Description</summary><p>${p.n} from ${p.b}. ${TYPECOPY[p.t]}</p></details><details><summary>Fabric &amp; care</summary><p>${p.t==='accessories'?'Gold-tone finish. Wipe clean with a soft dry cloth.':'Soft, breathable fabric. Gentle machine wash cold, dry in shade, iron on reverse.'}</p></details><details><summary>Delivery &amp; returns</summary><p>Free delivery over ₹999. Return within 15 days in any store or by pickup from home. Refunds reach you in 2–4 days.</p></details></div></div>
  <section class="sec"><div class="mod"><h2>Complete the look</h2>${styl?`<button class="link" data-act="lookfrom" data-id="${id}">Build a look</button>`:''}</div><div class="rail">${comp.map(x=>card(x)).join('')}</div></section>
@@ -2099,7 +2096,7 @@ const fsSheetDraw=()=>{const el=$('#fssh');if(!el||!FS.sheet)return;const {mode,
   <div class="fsbtns"><button class="btn fill block" data-act="fsaddall">Add all to bag · ${inr(tot)}</button></div>`}
  const y=el.querySelector('.fsbox')?el.querySelector('.fsbox').scrollTop:0;el.innerHTML=`<div class="fsbox" tabindex="-1"><div class="fsgrab"></div>${h}</div>`;el.querySelector('.fsbox').scrollTop=y};
 
-const fsOpen=o=>{fsInit(o);go('scroller')};
+const fsOpen=o=>go('builder-festive');
 const fsAct=(n,a)=>{const id=a.dataset.id,v=a.dataset.v;
  switch(n){
  case 'fsopen':fsOpen({ids:a.dataset.ids?a.dataset.ids.split(','):id?[id]:[],src:v||'home',lock:v==='pdp'?id:null});break;
@@ -2283,7 +2280,7 @@ const wdRestH=()=>`${S.savedLooks.length?`<section class="sec"><div class="mod">
  ${S.fsSaved.length?`<section class="sec"><div class="mod"><h2>Saved looks</h2><span class="mono mute">${S.fsSaved.length} look${S.fsSaved.length>1?'s':''}</span></div>${S.fsSaved.map(l=>`<div class="combo"><h3><span>${l.ids.length} pieces · ${inr(l.ids.reduce((a,id)=>a+byId[id].p,0))}</span><button class="link" style="padding:14px 0;margin:-14px 0" data-act="fsopen" data-v="saved" data-ids="${l.ids.join(',')}">Open in scroller</button></h3><div class="row3" style="grid-template-columns:repeat(${l.ids.length},minmax(0,1fr))">${l.ids.map(id=>{const p=byId[id];return `<div data-go="product-${id}" role="link">${ph(p)}<small>${p.n}<span>${inr(p.p)}</span></small></div>`}).join('')}</div></div>`).join('')}</section>`:''}`;
 const pgWardrobe=()=>{const t=S.wdtab||'saved',sv=wdList('saved'),ow=wdList('owned'),list=t==='saved'?sv:ow;
  const top=`<div class="wdhead"><span class="mono mute">Your digital wardrobe</span><h1 class="disp" style="margin-top:10px">saved &amp; owned</h1><p>Everything you save or buy lives here, and every piece sharpens what we suggest next.</p>
- <div class="wdtools"><button data-act="fsopen" data-v="wardrobe" data-ids="${[...[...S.wish].slice(0,1),'p9','p15','p23'].join(',')}">${ico('grid')}<span><b>Fashion Scroller</b><small>Mix your pieces</small></span></button><button data-go="profile">${ico('spark')}<span><b>Style quiz</b><small>${S.profile.saved?'Update your style':'60 seconds'}</small></span></button></div></div>`;
+ <div class="wdtools"><button data-go="profile">${ico('spark')}<span><b>Style quiz</b><small>${S.profile.saved?'Update your style':'60 seconds'}</small></span></button></div></div>`;
  if(!sv.length&&!ow.length)return {html:subh('Wardrobe')+top+`<div class="wdempty" style="margin-top:24px"><b>Your wardrobe is empty</b><p>Take the 60-second style quiz and we'll pull pieces in your size. Tap the hanger on anything to keep it here.</p><button class="btn fill" data-go="profile">Take the style quiz</button></div>`};
  return {html:subh('Wardrobe')+top+`<div class="toseg wdtabs" role="tablist" aria-label="Wardrobe">${[['saved','Saved',sv.length],['owned','Owned',ow.length]].map(([k,l,n])=>`<button role="tab" data-act="wdtab" data-v="${k}" aria-selected="${t===k}">${l}<span>${n}</span></button>`).join('')}</div>
  ${wdCompleteH()}
@@ -2366,7 +2363,7 @@ const render=keep=>{if(S.to)toKill();fsSheetKill();if(S.szp){S.szp.dirty=false;s
   if(r==='home')out={html:$('#t-home').innerHTML,after:initHome};
   else if(r==='explore')out=pgExplore();else if(r==='stores')out=pgStores();else if(r==='profile')out=pgProfile();else if(r==='fit')out=pgFit();
   else if(r==='wishlist'){S.wdtab='saved';out=pgWardrobe()}else if(r==='bag')out=pgBag();else if(r==='checkout')out=pgCheckout();else if(r==='order')out=pgOrder();
-  else if(r==='ask')out=pgAsk();else if(r==='wardrobe')out=pgWardrobe();else if(r==='scroller')out=pgFS();
+  else if(r==='ask')out=pgAsk();else if(r==='wardrobe')out=pgWardrobe();else if(r==='scroller'){location.replace('#home');return}
   else if(r==='builder'||r.startsWith('builder-')){const k=r.slice(8);if(k&&LOOKS[k]&&k!==S.look){S.look=k;S.editLook=false}out=pgBuilder()}
   else if(r.startsWith('shop-'))out=pgShop(r.slice(5));else if(r.startsWith('product-'))out=pgProduct(r.slice(8));else if(r.startsWith('call-'))out=pgCall(r.slice(5));
   else out=pgError();
