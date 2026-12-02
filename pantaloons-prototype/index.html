@@ -459,6 +459,8 @@ input,select{font:inherit;color:inherit}
 .vround{width:40px;height:40px;display:grid;place-items:center;background:rgba(0,0,0,.35);border-radius:50%}
 .vround .ico{width:18px;height:18px}
 .vtag{padding:6px 8px;background:rgba(255,255,255,.16)}
+.vans{position:absolute;z-index:3;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:10px;min-height:48px;padding:0 20px;background:#fff;color:#111;font:600 13px/1 var(--sans);border-radius:24px;box-shadow:0 6px 20px rgba(0,0,0,.35)}
+.vans .ico{width:18px;height:18px}
 .vspeak{position:absolute;left:16px;bottom:16px;display:flex;gap:3px;align-items:flex-end;height:22px;padding:6px 8px;background:rgba(0,0,0,.4)}
 .vspeak i{width:3px;background:#fff;animation:vbar .9s ease-in-out infinite}
 .vspeak i:nth-child(2){animation-delay:.15s}.vspeak i:nth-child(3){animation-delay:.3s}.vspeak i:nth-child(4){animation-delay:.45s}
@@ -1555,20 +1557,22 @@ const PERSONA={emily:{g:'women',hi:"Hi, I'm Emily. I can see your size and what'
 /* voice per stylist: Emily speaks with a woman's voice, Eric with a man's (picked by voice name; pitch is the fallback) */
 const VF=/female|woman|tara|veena|lekha|heera|neerja|kalpana|swara|samantha|karen|moira|tessa|fiona|victoria|allison|ava|susan|zoe|serena|kate|nicky|zira|aria|jenny|libby|sonia|natasha|catherine|hazel|susan|emma|joanna|salli|kimberly|ivy|kendra|raveena|aditi|shelley|sandy|flo|kathy/i,VM=/(^|[^e])male|\bman\b|rishi|aman|ravi|prabhat|hemant|madhur|daniel|alex|fred|aaron|arthur|tom\b|oliver|gordon|lee\b|reed|rocko|ralph|evan|nathan|david|mark|guy|ryan|thomas|george|james|william|brian|matthew|joey|justin|eddy|albert/i;
 let VOX=[];const voxLoad=()=>{try{VOX=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang))}catch(e){}};if('speechSynthesis' in window){voxLoad();try{speechSynthesis.addEventListener('voiceschanged',voxLoad)}catch(e){}}
+let VUN=false;const vUnlock=()=>{if(VUN||!('speechSynthesis' in window))return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(' ');u.volume=0;u.rate=10;speechSynthesis.speak(u);speechSynthesis.resume();VUN=true;voxLoad()}catch(e){}};
+['pointerdown','touchend','click','keydown'].forEach(ev=>document.addEventListener(ev,vUnlock,{capture:true,passive:true}));
 const voxFor=sex=>{if(!VOX.length)voxLoad();const re=sex==='f'?VF:VM,no=sex==='f'?VM:VF;const ok=VOX.filter(v=>re.test(v.name)&&!(sex==='f'?/(^|[^e])male/i:/female/i).test(v.name));const by=l=>ok.find(v=>l.test(v.lang));return {v:by(/en-IN/i)||by(/en-GB/i)||by(/en-US/i)||ok[0]||null,exact:ok.length>0}};
 const pgCall=n=>{const s=STYLISTS.find(x=>slug(x.n)===n);if(!s)return pgError();const per=PERSONA[n];
  const C=S.call={n,s,per,conv:newConv({g:per.g,persona:per.g}),log:[],q:[],busy:false,spk:true,mic:false,cam:false,connected:false,stream:null,rec:null,tray:[],extra:null,chips:[],tryon:false};
  return {html:`<div class="vcall" id="vcall"><div class="vfeed" style="${IM[s.img]?`background-image:url(${IM[s.img]})`:`background:${T[s.c]}`}"><div class="vshade"></div>
   <div class="status" style="color:#fff;position:relative">${STATUS}</div>
   <div class="vtop"><button class="vround" data-act="back" aria-label="Minimise call">${ico('back')}</button><div><b>${s.n}</b><span class="mono" id="callState">Calling…</span></div><span class="vtag mono">AI stylist</span></div>
-  <div class="vspeak" id="vspeak" hidden><i></i><i></i><i></i><i></i></div>
+  <button class="vans" id="vans" data-act="vans" hidden>${ico('phone')}<span>Tap to answer with sound</span></button><div class="vspeak" id="vspeak" hidden><i></i><i></i><i></i><i></i></div>
   <div class="vself" id="vself"><video id="selfv" autoplay playsinline muted hidden></video><div class="vselfph" id="selfph"><span class="mono">You</span><small>Camera off</small></div><div class="vtry" id="vtry" hidden></div></div>
   </div>
   <div class="vlow"><div class="vtray" id="vtray" hidden></div><div class="vlog" id="vlog" aria-live="polite"></div><div class="vchips" id="vchips"></div>
   <form class="vform" id="vform"><input type="text" placeholder="Type, or tap the mic and talk" aria-label="Talk to ${s.n}" enterkeyhint="send"><button aria-label="Send">${ico('up')}</button></form>
   <div class="vacts"><button data-act="vmic" id="bmic" aria-pressed="false">${ico('mic')}<span>Talk</span></button><button data-act="vcam" id="bcam" aria-pressed="false">${ico('cam')}<span>Camera</span></button><button data-act="vspk" id="bspk" aria-pressed="true" class="on">${ico('speaker')}<span>Voice</span></button><button data-go="bag">${ico('bag')}<span>Bag <b data-bagcount2></b></span></button><button class="hang" data-act="vend">${ico('phone')}<span>End</span></button></div>
   <p class="mono vnote">AI stylist · sample catalogue · voice plays in this browser only</p></div></div>`,
- after:()=>{let t=0;timer=setInterval(()=>{t++;const el=$('#callState');if(!el)return;if(t===2&&!C.connected){C.connected=true;callStart(C)}el.textContent=t<2?'Calling…':`Connected · ${String(Math.floor((t-2)/60)).padStart(2,'0')}:${String((t-2)%60).padStart(2,'0')}`},1000);
+ after:()=>{let t=0;timer=setInterval(()=>{t++;const el=$('#callState');if(!el)return;if(t>=2&&!C.connected){if(!VUN&&'speechSynthesis' in window){const b=$('#vans');if(b)b.hidden=false;return}C.connected=true;callStart(C)}el.textContent=t<2?'Calling…':`Connected · ${String(Math.floor((t-2)/60)).padStart(2,'0')}:${String((t-2)%60).padStart(2,'0')}`},1000);
   $('#vform').onsubmit=e=>{e.preventDefault();const i=e.target.querySelector('input');const v=i.value.trim();i.value='';if(v)callHear(C,v)};
   cleanup=()=>{try{speechSynthesis.cancel()}catch(e){}if(C.stream)C.stream.getTracks().forEach(t=>t.stop());if(C.rec)try{C.rec.abort()}catch(e){}C.dead=true}}}};
 const callStart=C=>{if(S.handoff){const from=S.handoff;S.handoff=null;const q=nextQ(C.conv);callSay(C,[{a:`${C.per.hi} ${from} filled me in, you're shopping ${C.per.g==='men'?'menswear':'womenswear'}. ${q.q}`,chips:q.chips}]);return}
@@ -1582,7 +1586,7 @@ const callNext=C=>{if(C.dead)return;const m=C.q.shift();if(!m){C.busy=false;$('#
  C.log.push({a:m.a});if(m.ids){if(m.extra)C.extra=m.ids[0];else{C.tray=m.ids.slice();C.extra=null}}if(m.chips)C.chips=m.chips;
  callDraw(C);callTray(C);callChips(C);if(m.do)callDo(C,m.do);
  const sp=$('#vspeak');if(sp)sp.hidden=false;const ms=Math.min(6000,900+m.a.length*38);let done=false;const fin=()=>{if(done)return;done=true;callNext(C)};
- if(C.spk&&'speechSynthesis' in window){try{const u=new SpeechSynthesisUtterance(m.a);u.rate=1.05;const vx=voxFor(C.per.sex);if(vx.v){u.voice=vx.v;u.lang=vx.v.lang;u.pitch=1}else{u.pitch=C.per.sex==='f'?1.35:.6;u.lang='en-IN'}u.onend=()=>setTimeout(fin,250);u.onerror=()=>setTimeout(fin,ms);speechSynthesis.speak(u);setTimeout(fin,ms+9000);return}catch(e){}}
+ if(C.spk&&'speechSynthesis' in window){try{const u=new SpeechSynthesisUtterance(m.a);u.rate=1.05;const vx=voxFor(C.per.sex);if(vx.v){u.voice=vx.v;u.lang=vx.v.lang;u.pitch=1}else{u.pitch=C.per.sex==='f'?1.35:.6;u.lang='en-IN'}u.onend=()=>setTimeout(fin,250);u.onerror=()=>setTimeout(fin,ms);window._vu=u;try{speechSynthesis.resume()}catch(e){}speechSynthesis.speak(u);setTimeout(fin,ms+9000);return}catch(e){}}
  setTimeout(fin,ms)};
 const callDraw=C=>{const el=$('#vlog');if(!el)return;el.innerHTML=C.log.slice(-6).map(l=>l.u?`<p class="vu"><span class="mono">You</span>${esc(l.u)}</p>`:`<p class="va"><span class="mono">${C.s.n}</span>${esc(l.a)}</p>`).join('');el.scrollTop=el.scrollHeight};
 const callTray=C=>{const el=$('#vtray');if(!el)return;el.hidden=!C.tray.length;if(!C.tray.length)return;const tot=C.tray.reduce((a,id)=>a+byId[id].p,0);
@@ -2491,6 +2495,7 @@ const act=(n,a)=>{const v=a.dataset.v;const cur=location.hash.slice(1)||'home';
  case 'vsay':if(S.call)callHear(S.call,v);break;
  case 'vmic':if(S.call)callMic(S.call);break;
  case 'vcam':if(S.call)callCam(S.call);break;
+ case 'vans':{vUnlock();a.hidden=true;break}
  case 'vspk':if(S.call){S.call.spk=!S.call.spk;a.classList.toggle('on',S.call.spk);a.setAttribute('aria-pressed',S.call.spk);if(!S.call.spk)try{speechSynthesis.cancel()}catch(e){}}break;
  case 'vadd':if(S.call&&S.call.tray.length){S.call.tray.forEach(id=>addToBag(id,mySize(byId[id])));badges();toast(`${S.call.tray.length} pieces added to your bag`,'View bag','bag')}break;
  case 'vend':if(history.length>1)history.back();else go('ask');break;
