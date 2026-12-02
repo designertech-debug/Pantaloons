@@ -1019,6 +1019,49 @@ body.fsnoscroll{overflow:hidden}
 .wdboxh b{display:block;font:700 12px/1.2 var(--sans);letter-spacing:.06em;text-transform:uppercase}
 .wdboxh small{display:block;font-size:12.5px;color:var(--mute);margin-top:4px}
 .wdboxh .link{min-height:44px}
+/* Fashion Scroller v2: stacked bands */
+.fsst{position:relative;margin:12px 0 0;height:clamp(470px,66vh,580px);background:#fff;display:flex;flex-direction:column;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.fsb{position:relative;flex:none;min-height:0;display:grid;grid-template-columns:44px minmax(0,1fr) 44px;border-top:1px solid #fff}
+.fsb:first-child{border-top:0}
+.fsbi{grid-column:2;position:relative;display:block;width:100%;height:100%;overflow:hidden;background-color:#e8e1d6;background-size:cover;background-repeat:no-repeat;cursor:pointer}
+.fsb.fsfit .fsbi{background-size:auto 135%;background-color:#f1eee9}
+.fsb+.fsb .fsbi{box-shadow:inset 0 1px 0 rgba(255,255,255,.9)}
+.fsbi.in-r{animation:fsinr .28s cubic-bezier(.2,.8,.2,1)}
+.fsbi.in-l{animation:fsinl .28s cubic-bezier(.2,.8,.2,1)}
+@keyframes fsinr{from{background-position-x:calc(50% + 60px);opacity:.25}}
+@keyframes fsinl{from{background-position-x:calc(50% - 60px);opacity:.25}}
+.fsbnone{position:absolute;inset:auto 0 10px;text-align:center;color:#6f6a63}
+.fsbl{position:absolute;z-index:2;left:6px;top:6px;padding:4px 6px;background:rgba(255,255,255,.92);font:500 9.5px/1 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--ink);pointer-events:none}
+.fsbo{position:absolute;z-index:2;right:50px;top:6px;padding:4px 6px;background:var(--err);color:#fff;font:600 9px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;pointer-events:none}
+.fsar{grid-row:1;width:44px;height:100%;min-height:44px;display:grid;place-items:center;color:var(--ink);background:#fff}
+.fsar.l{grid-column:1}
+.fsar.r{grid-column:3}
+.fsar .ico{width:18px;height:18px}
+.fsar.r .ico{transform:scaleX(-1)}
+.fsar:active{background:var(--grey)}
+.fsar[disabled]{color:#cfcac3}
+.fsnote{padding:8px var(--m) 0;font-size:9.5px;color:var(--mute)}
+.fslook{padding:22px var(--m) 0}
+.fsli2{border-top:1px solid var(--line)}
+.fsli2:first-child{margin-top:10px}
+.fsli2b{display:grid;grid-template-columns:56px minmax(0,1fr) 20px;gap:12px;align-items:center;width:100%;min-height:72px;padding:8px 0;text-align:left}
+.fsli2b .ph{aspect-ratio:4/5}
+.fsli2b .ph .shot{display:none}
+.fsli2b b{display:block;font:500 13.5px/1.3 var(--sans);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fsli2b small{display:block;font-size:12px;color:var(--mute);margin-top:2px}
+.fsli2b>.ico{width:16px;height:16px;color:var(--mute)}
+.fsli2 .fsfix{margin:0 0 10px}
+.fsacch{display:block;margin-top:18px}
+.fsaccr{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:10px calc(-1*var(--m)) 0;padding:0 var(--m)}
+.fsaccr::-webkit-scrollbar{display:none}
+.fsac{position:relative;flex:none;width:84px;text-align:left}
+.fsac .ph{aspect-ratio:1}
+.fsac .ph .shot{display:none}
+.fsac small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:11px;line-height:1.25;margin-top:5px}
+.fsac i{position:absolute;top:4px;right:4px;width:24px;height:24px;border-radius:50%;background:#fff;display:grid;place-items:center;font:600 14px/1 var(--sans);font-style:normal;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.fsac i .ico{width:13px;height:13px;stroke-width:2}
+.fsac.on .ph{outline:1.5px solid var(--ink);outline-offset:2px}
+.fsac.on i{background:var(--ink);color:#fff}
 </style>
 </head>
 <body>
@@ -1228,27 +1271,38 @@ const P=[
  {id:'p10',b:'Byford',n:'Black tailored suit',p:6999,c:'char',g:'men',t:'outerwear',tags:["velvet",'wedding','sharp','party'],img:'mood-sharp'},
  {id:'p11',b:'Annabelle',n:'Fuchsia satin shirt',p:1299,c:'plum',g:'women',t:'tops',tags:['party','bold','brunch'],img:'mood-bold',isNew:1},
  {id:'p12',b:'People',n:'Camel longline coat',p:3999,c:'camel',g:'women',t:'outerwear',tags:["sharp",'workwear','oldmoney'],img:'mood-oldmoney'},
- {id:'p13',b:'Peregrine',n:'Raspberry linen shirt',p:1499,c:'rose',g:'men',t:'tops',tags:["bold",'brunch','weekend','festive'],trend:1},
- {id:'p14',b:'Byford',n:'Ivory pleated trousers',p:1799,c:'cream',g:'men',t:'bottomwear',tags:["oldmoney",'festive','workwear']},
- {id:'p15',b:'SF Jeans',n:'Barrel-leg jeans',p:1799,c:'denim',g:'women',t:'bottomwear',tags:['everyday','denim','weekend'],trend:1,jeans:1},
- {id:'p16',b:'Ajile',n:'Ribbed track pants',p:1099,m:1399,c:'olive',g:'men',t:'bottomwear',tags:['everyday']},
- {id:'p17',b:'Honey',n:'Cowl neck satin top',p:1299,c:'rose',g:'women',t:'tops',tags:['party','brunch']},
- {id:'p18',b:'Annabelle',n:'Red pleated midi dress',p:2699,c:'red',g:'women',t:'dresses',tags:["velvet","bold",'festive','party'],trend:1,isNew:1,badge:'Statement'},
- {id:'p19',b:'Rangmanch',n:'Gold hoop earrings',p:499,c:'mustard',g:'women',t:'accessories',tags:['festive','wedding']},
- {id:'p20',b:'Annabelle',n:'Gold chain clutch',p:1299,c:'camel',g:'women',t:'accessories',tags:['festive','party']},
- {id:'p21',b:'Honey',n:'Block-heel mules',p:1499,c:'stone',g:'women',t:'footwear',tags:['festive','workwear','brunch']},
- {id:'p22',b:'Byford',n:'Leather loafers',p:2499,c:'char',g:'men',t:'footwear',tags:["sharp","oldmoney",'workwear','wedding']},
- {id:'p23',b:'Ajile',n:'White court sneakers',p:1799,m:2199,c:'white',g:'women',t:'footwear',tags:['everyday','weekend']},
- {id:'p24',b:'Biba',n:'Organza dupatta',p:1099,c:'mustard',g:'women',t:'accessories',tags:["zari",'festive','wedding','sangeet']},
- {id:'p25',b:"Levi's",n:'501 straight jeans',p:3999,c:'ink',g:'men',t:'bottomwear',tags:["weekend",'everyday','denim'],jeans:1},
- {id:'p26',b:'W',n:'Printed straight kurta',p:1699,m:2299,c:'teal',g:'women',t:'ethnic',tags:["coords",'workwear','festive']},
- {id:'p27',b:'Allen Solly',n:'Oxford button-down shirt',p:1999,c:'sky',g:'men',t:'tops',tags:["oldmoney",'workwear']},
- {id:'p28',b:'Chalk',n:'Kids festive kurta set',p:1199,c:'mustard',g:'kids',t:'ethnic',tags:['festive','family']},
- {id:'p29',b:'Chalk',n:'Kids denim dungaree',p:1299,c:'denim',g:'kids',t:'bottomwear',tags:['family','weekend']},
- {id:'p30',b:'People',n:'Straw tote bag',p:999,c:'sand',g:'women',t:'accessories',tags:['goa','weekend','brunch']},
- {id:'p31',b:'Honey',n:'Linen wide-leg trousers',p:1399,c:'cream',g:'women',t:'bottomwear',tags:["soft",'goa','brunch','workwear']},
- {id:'p32',b:'Bare Denim',n:'Relaxed white tee',p:599,c:'white',g:'men',t:'tops',tags:['everyday']},
+ {id:'p13',b:'Peregrine',n:'Raspberry linen shirt',p:1499,c:'rose',g:'men',t:'tops',tags:["bold",'brunch','weekend','festive'],trend:1,img:'pl-p13'},
+ {id:'p14',b:'Byford',n:'Ivory pleated trousers',p:1799,c:'cream',g:'men',t:'bottomwear',tags:["oldmoney",'festive','workwear'],img:'pl-p14'},
+ {id:'p15',b:'SF Jeans',n:'Wide-leg jeans',p:1799,c:'denim',g:'women',t:'bottomwear',tags:['everyday','denim','weekend'],trend:1,jeans:1,img:'pl-p15'},
+ {id:'p16',b:'Ajile',n:'Black track pants',p:1099,m:1399,c:'char',g:'men',t:'bottomwear',tags:['everyday'],img:'pl-p16'},
+ {id:'p17',b:'Honey',n:'Peach printed wrap top',p:1299,c:'rose',g:'women',t:'tops',tags:['party','brunch'],img:'pl-p17'},
+ {id:'p18',b:'Annabelle',n:'Red pleated midi dress',p:2699,c:'red',g:'women',t:'dresses',tags:["velvet","bold",'festive','party'],trend:1,isNew:1,badge:'Statement',img:'pl-p18'},
+ {id:'p19',b:'Rangmanch',n:'Gold jhumka earrings',p:499,c:'mustard',g:'women',t:'accessories',tags:['festive','wedding'],img:'pl-p19'},
+ {id:'p20',b:'Annabelle',n:'Gold beaded clutch',p:1299,c:'camel',g:'women',t:'accessories',tags:['festive','party'],img:'pl-p20'},
+ {id:'p21',b:'Honey',n:'Block-heel sandals',p:1499,c:'mustard',g:'women',t:'footwear',tags:['festive','workwear','brunch'],img:'pl-p21'},
+ {id:'p22',b:'Byford',n:'Leather loafers',p:2499,c:'terra',g:'men',t:'footwear',tags:["sharp","oldmoney",'workwear','wedding'],img:'pl-p22'},
+ {id:'p23',b:'Ajile',n:'White court sneakers',p:1799,m:2199,c:'white',g:'women',t:'footwear',tags:['everyday','weekend'],img:'pl-p23'},
+ {id:'p24',b:'Biba',n:'Printed dupatta',p:1099,c:'mustard',g:'women',t:'accessories',tags:["zari",'festive','wedding','sangeet'],img:'pl-p24'},
+ {id:'p25',b:"Levi's",n:'501 straight jeans',p:3999,c:'ink',g:'men',t:'bottomwear',tags:["weekend",'everyday','denim'],jeans:1,img:'pl-p25'},
+ {id:'p26',b:'W',n:'Floral print kurta',p:1699,m:2299,c:'ink',g:'women',t:'ethnic',tags:["coords",'workwear','festive'],img:'pl-p26'},
+ {id:'p27',b:'Allen Solly',n:'Oxford button-down shirt',p:1999,c:'sky',g:'men',t:'tops',tags:["oldmoney",'workwear'],img:'pl-p27'},
+ {id:'p28',b:'Chalk',n:'Kids festive kurta set',p:1199,c:'terra',g:'kids',t:'ethnic',tags:['festive','family'],img:'pl-p28'},
+ {id:'p29',b:'Chalk',n:'Kids dungaree shorts set',p:1299,c:'denim',g:'kids',t:'bottomwear',tags:['family','weekend'],img:'pl-p29'},
+ {id:'p30',b:'People',n:'Checked canvas tote',p:999,c:'olive',g:'women',t:'accessories',tags:['goa','weekend','brunch'],img:'pl-p30'},
+ {id:'p31',b:'Honey',n:'Beige wide-leg trousers',p:1399,c:'sand',g:'women',t:'bottomwear',tags:["soft",'goa','brunch','workwear'],img:'pl-p31'},
+ {id:'p32',b:'Bare Denim',n:'Relaxed white tee',p:599,c:'white',g:'men',t:'tops',tags:['everyday'],img:'pl-p32'},
  {id:"p33",b:"Honey",n:"Embroidered halter top",p:1299,c:"cream",g:"women",t:"tops",tags:["weekend","brunch","goa","soft","summer"],img:"cover",isNew:1,badge:"Campaign"},
+ {id:'p35',b:'Byford',n:'Navy textured blazer',p:3999,c:'ink',g:'men',t:'outerwear',tags:['sharp','workwear','wedding','party'],img:'pl-p35'},
+ {id:'p36',b:'Byford',n:'Ivory textured blazer',p:3799,c:'cream',g:'men',t:'outerwear',tags:['oldmoney','wedding','festive','sharp'],img:'pl-p36',isNew:1},
+ {id:'p37',b:'Byford',n:'White slim-fit shirt',p:1299,c:'white',g:'men',t:'tops',tags:['workwear','oldmoney','everyday','sharp'],img:'pl-p37'},
+ {id:'p38',b:'Byford',n:'Black formal trousers',p:1599,c:'char',g:'men',t:'bottomwear',tags:['workwear','sharp','party'],img:'pl-p38'},
+ {id:'p39',b:'Ajile',n:'Off-white knit sneakers',p:2199,c:'white',g:'men',t:'footwear',tags:['everyday','weekend'],img:'pl-p39'},
+ {id:'p40',b:'Byford',n:'Tan derby shoes',p:2799,c:'camel',g:'men',t:'footwear',tags:['oldmoney','workwear','wedding','sharp'],img:'pl-p40'},
+ {id:'p41',b:'Annabelle',n:'Off-white formal shirt',p:1499,c:'white',g:'women',t:'tops',tags:['workwear','oldmoney','sharp'],img:'pl-p41'},
+ {id:'p42',b:'Honey',n:'Black sleeveless top',p:899,c:'char',g:'women',t:'tops',tags:['party','everyday','bold'],img:'pl-p42',isNew:1},
+ {id:'p43',b:'Honey',n:'Mauve shirt',p:999,c:'rose',g:'women',t:'tops',tags:['soft','workwear','brunch'],img:'pl-p43'},
+ {id:'p44',b:'Annabelle',n:'Black slim trousers',p:1499,c:'char',g:'women',t:'bottomwear',tags:['workwear','sharp','everyday'],img:'pl-p44'},
+ {id:'p45',b:'Annabelle',n:'Black slingback heels',p:1999,c:'char',g:'women',t:'footwear',tags:['party','workwear','sharp'],img:'pl-p45'},
  {id:"p34",b:"Honey",n:"Linen midi skirt",p:1599,c:"cream",g:"women",t:"bottomwear",tags:["weekend","brunch","goa","soft","summer"],img:"cover",isNew:1}
 ];
 const byId={};P.forEach(p=>byId[p.id]=p);
@@ -1552,7 +1606,7 @@ const callMic=C=>{const R=window.SpeechRecognition||window.webkitSpeechRecogniti
  b.classList.add('on');b.setAttribute('aria-pressed','true');r.start()};
 
 const LOOKS={festive:{tab:'Festive',k:'Dinner plans, sorted',t:'Red. Set. Go.',d:'Fluid pleats, a flash of gold, and a clutch that brings it all together.',slots:[['The statement dress',['p18','p2','p5']],['A little gold',['p19','p24']],['The finishing touch',['p20','p30']],['On your feet',['p21','p23']]]},
- brunch:{tab:'Brunch',k:'Sunday, slow',t:'Satin, softened.',d:'A bright satin shirt, easy linen and a straw tote for long lunches.',slots:[['The statement piece',['p11','p17','p8']],['The easy half',['p31','p15']],['The finishing touch',['p30','p20']],['On your feet',['p21','p23']]]},
+ brunch:{tab:'Brunch',k:'Sunday, slow',t:'Satin, softened.',d:'A bright satin shirt, easy linen and a canvas tote for long lunches.',slots:[['The statement piece',['p11','p17','p8']],['The easy half',['p31','p15']],['The finishing touch',['p30','p20']],['On your feet',['p21','p23']]]},
  work:{tab:'Work',k:'Monday, sharpened',t:'Tailored, not stiff.',d:'A stone blazer, wide linen trousers and mules that last all day.',slots:[['The statement layer',['p6','p12','p4']],['The base',['p31','p15']],['The finishing touch',['p20','p19']],['On your feet',['p21','p23']]]}};
 const lookItems=()=>{const key=LOOKS[S.look]?S.look:'festive';const Lk=LOOKS[key];const sel=S.lookSel[key]||(S.lookSel[key]=Lk.slots.map(()=>0));return {key,Lk,sel,items:Lk.slots.map((s,i)=>byId[s[1][sel[i]]])}};
 const pgBuilder=()=>{const {key,Lk,items}=lookItems();const total=items.reduce((a,p)=>a+p.p,0);S.ctxLast={type:'builder',key,ids:items.map(p=>p.id)};
@@ -1634,7 +1688,7 @@ const TOSLOTS=[['top','Top'],['bot','Bottom'],['acc','Accessory']];
 const toOpts=(s,g)=>P.filter(p=>p.g===g&&toSlot(p)===s).sort((a,b)=>(s==='acc'?(b.t==='accessories')-(a.t==='accessories'):0));
 const oosOf=p=>{const sz=sizesOf(p);return sz.length>1?(SOLDOUT[p.id]?mySize(p):sz[(p.p+p.id.length)%sz.length]):null};
 const toFill=(ids,g)=>{const L={top:null,bot:null,acc:null,more:[]};ids.forEach(id=>{const p=byId[id];if(p&&p.g===g){const s=toSlot(p);if(!L[s])L[s]=id;else if(!L.more.includes(id))L.more.push(id)}});
- const h=byId[ids[0]];const fit=s=>{if(L[s])return;const o=toOpts(s,g);if(!o.length)return;const sc=p=>p.tags.filter(t=>h.tags.includes(t)).length+(s==='acc'&&p.t==='accessories'?.5:0);L[s]=o.slice().sort((a,b)=>sc(b)-sc(a))[0].id};
+ const h=byId[ids[0]];const fit=s=>{if(L[s])return;const o=toOpts(s,g).filter(p=>!(s==='top'&&L.bot&&ONEPIECE.includes(p.t)));if(!o.length)return;const sc=p=>p.tags.filter(t=>h.tags.includes(t)).length+(s==='acc'&&p.t==='accessories'?.5:0);L[s]=o.slice().sort((a,b)=>sc(b)-sc(a))[0].id};
  fit('top');if(L.top&&ONEPIECE.includes(byId[L.top].t))L.bot=null;else fit('bot');fit('acc');L.more=L.more.filter(x=>![L.top,L.bot,L.acc].includes(x));return L};
 const toIds=L=>[L.top,L.bot,L.acc,...(L.more||[])].filter(Boolean);
 const toDefSize=p=>{const sz=sizesOf(p),u=mySize(p),o=oosOf(p);if(u!==o)return u;const i=sz.indexOf(u);return sz[i+1]||sz[i-1]};
@@ -1992,86 +2046,83 @@ const bAct=(n,a)=>{const id=a.dataset.id,v=a.dataset.v;
  default:return false}
  return true};
 
-/* ---------- Fashion Scroller: mix any top, bottom, accessory (and footwear) across our labels and partner brands ---------- */
-const FSR=[['top','Tops'],['bot','Bottoms'],['acc','Accessories'],['shoe','Footwear']];
-const FSG=[['women','Women'],['men','Men'],['kids','Kids']];
-const FSGL={women:"women's",men:"men's",kids:"kids'"};
+/* ---------- Fashion Scroller: one figure in stacked bands; each band swaps its own piece ---------- */
+const FSB={women:[['top','Top',38],['bot','Bottom',44],['shoe','Shoes',18]],men:[['shirt','Shirt',17],['jacket','Jacket',29],['bot','Trousers',37],['shoe','Shoes',17]]};
+const FSG=[['women','Women'],['men','Men']];
+const FSGL={women:"women's",men:"men's"};
 const FSSRC={chat:'From your chat',pdp:'Styled around a piece',wardrobe:'With your pieces',saved:'Saved look',home:''};
-const FSCUR=[{t:'Velvet hour',k:'Festive dinner',ids:['p2','p20','p21']},{t:'Desk to dinner',k:'Monday, sharpened',ids:['p6','p31','p20']},{t:'Sunday brunch',k:'Satin, softened',ids:['p11','p15','p30']},{t:'Old money',k:'Camel and cream',ids:['p12','p31','p19']}];
+/* where each photo's garment sits, as background-position-y, per band */
+const FSY={p21:58,p22:55,p23:55,p39:62,p40:52,p45:62,p13:22,p27:24,p32:20,p37:24,p35:40,p36:42,p14:62,p16:70,p25:58,p38:55,p17:30,p41:30,p42:32,p43:30,p15:62,p31:55,p44:88};
 let FS=null;
 const fsSlot=p=>p.t==='bottomwear'?'bot':p.t==='accessories'?'acc':p.t==='footwear'?'shoe':'top';
+const fsBand=p=>p.t==='bottomwear'?'bot':p.t==='footwear'?'shoe':p.t==='accessories'?'acc':p.g==='men'?(p.t==='outerwear'?'jacket':'shirt'):'top';
+const fsOk=p=>p&&p.img&&/^pl-/.test(p.img)&&!ONEPIECE.includes(p.t)&&(p.g==='women'||p.g==='men');
 const fsOwned=()=>new Set(OWNED.map(o=>o[0]));
 const G=()=>FS.gs[FS.g];
-const fsOpts=(s,g)=>{const own=FS.src==='wardrobe'?fsOwned():null;const h=byId[FS.hero];
+const fsOpts=(b,g)=>{const own=FS.src==='wardrobe'?fsOwned():null;const h=byId[FS.hero];
  const sc=p=>(FS.ids.includes(p.id)?20:0)+(own&&own.has(p.id)?10:0)+(h?p.tags.filter(t=>h.tags.includes(t)).length:0);
- const o=P.filter(p=>p.g===g&&fsSlot(p)===s).map((p,i)=>[p,i]).sort((a,b)=>sc(b[0])-sc(a[0])||a[1]-b[1]).map(x=>x[0].id);
- return !o.length?[]:s==='top'?o:[null,...o]};
-const fsInit=(o={})=>{const ids=[...new Set((o.ids||[]).filter(id=>byId[id]))];const cnt={};ids.forEach(id=>{const g=byId[id].g;cnt[g]=(cnt[g]||0)+1});
- const g=ids.length?Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]||ids.findIndex(i=>byId[i].g===a)-ids.findIndex(i=>byId[i].g===b))[0]:(o.g||'women');
- FS=S.fs={g,src:o.src||'home',ids,hero:ids.find(id=>byId[id].g===g)||null,size:{},gs:{},opts:{}};fsSetup(g,o.lock)};
-const fsSetup=(g,lockId)=>{if(FS.gs[g])return;const op=FS.opts[g]={};FSR.forEach(([s])=>op[s]=fsOpts(s,g));
- const mine=FS.ids.filter(id=>byId[id].g===g);const sel={},lock={};
+ const o=P.filter(p=>p.g===g&&fsBand(p)===b&&(b==='acc'||fsOk(p))).map((p,i)=>[p,i]).sort((a,b2)=>sc(b2[0])-sc(a[0])||a[1]-b2[1]).map(x=>x[0].id);
+ return b==='jacket'||b==='acc'?[null,...o]:o};
+const fsInit=(o={})=>{const ids=[...new Set((o.ids||[]).filter(id=>byId[id]))];const cnt={};ids.forEach(id=>{const g=byId[id].g;if(FSB[g])cnt[g]=(cnt[g]||0)+1});
+ const g=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a])[0]||(FSB[o.g]?o.g:'women');
+ FS=S.fs={g,src:o.src||'home',ids,hero:ids.find(id=>byId[id].g===g)||null,size:{},gs:{},opts:{}};fsSetup(g)};
+const fsSetup=g=>{if(FS.gs[g])return;const op=FS.opts[g]={};[...FSB[g],['acc']].forEach(([b])=>op[b]=fsOpts(b,g));
+ const mine=FS.ids.filter(id=>byId[id].g===g);const sel={};
  const ok=id=>id&&!(sizesOf(byId[id]).length>1&&oosOf(byId[id])===mySize(byId[id]));
- FSR.forEach(([s])=>{sel[s]=mine.find(id=>fsSlot(byId[id])===s)||(s==='top'&&op.top.find(id=>ok(id)&&!ONEPIECE.includes(byId[id].t)))||op[s].find(ok)||op[s].find(Boolean)||null});
- if(sel.top&&ONEPIECE.includes(byId[sel.top].t)&&!mine.some(id=>fsSlot(byId[id])==='bot'))sel.bot=null;
- if(lockId&&byId[lockId]&&byId[lockId].g===g)lock[fsSlot(byId[lockId])]=true;
- FS.gs[g]={sel,lock,shoes:op.shoe.length>0&&(mine.some(id=>fsSlot(byId[id])==='shoe')||!op.acc.length)}};
-const fsRows=()=>FSR.filter(([s])=>s!=='shoe'||G().shoes);
-const fsIds=()=>fsRows().map(([s])=>G().sel[s]).filter(Boolean);
+ [...FSB[g],['acc']].forEach(([b])=>{sel[b]=mine.find(id=>fsBand(byId[id])===b&&op[b].includes(id))||(b==='acc'?null:op[b].find(ok)||op[b].find(Boolean)||null)});
+ if(g==='men'&&sel.jacket===undefined)sel.jacket=null;
+ FS.gs[g]={sel}};
+const fsIds=()=>[...FSB[FS.g].map(([b])=>G().sel[b]),G().sel.acc].filter(Boolean);
 const fsSize=id=>FS.size[id]||mySize(byId[id]);
 const fsMine=id=>FS.src==='wardrobe'&&fsOwned().has(id);
 const fsBuy=()=>fsIds().filter(id=>!fsMine(id));
 const fsOos=id=>{const p=byId[id];return !fsMine(id)&&sizesOf(p).length>1&&oosOf(p)===fsSize(id)};
 const fsAlt=id=>{const p=byId[id],sz=sizesOf(p),i=sz.indexOf(fsSize(id));return [sz[i+1],sz[i-1]].find(x=>x&&x!==oosOf(p))};
-const fsSwapFor=s=>{const cur=byId[G().sel[s]];if(!cur)return null;const sc=p=>p.tags.filter(t=>cur.tags.includes(t)).length;
- const c=FS.opts[FS.g][s].filter(id=>id&&id!==cur.id&&!(sizesOf(byId[id]).length>1&&oosOf(byId[id])===mySize(byId[id])));return c.sort((a,b)=>sc(byId[b])-sc(byId[a]))[0]||null};
-const fsOne=()=>{const t=byId[G().sel.top];return t&&ONEPIECE.includes(t.t)?t:null};
+const fsSwapFor=b=>{const cur=byId[G().sel[b]];if(!cur)return null;const sc=p=>p.tags.filter(t=>cur.tags.includes(t)).length;
+ const c=FS.opts[FS.g][b].filter(id=>id&&id!==cur.id&&!(sizesOf(byId[id]).length>1&&oosOf(byId[id])===mySize(byId[id])));return c.sort((a,b2)=>sc(byId[b2])-sc(byId[a]))[0]||null};
+const fsLabel=b=>(FSB[FS.g].find(x=>x[0]===b)||[b,'Accessory'])[1];
 
-const pgFS=()=>{if(!S.fs)fsInit({});FS=S.fs;
+const pgFS=()=>{if(!S.fs)fsInit({});FS=S.fs;if(!FSB[FS.g])FS.g='women';
  return {html:subh('Fashion Scroller')+`<div class="fspg"><div class="fstabs gut"><div class="cattabs" role="tablist" aria-label="Section" id="fstabs"></div>${FSSRC[FS.src]?`<span class="mono mute">${FSSRC[FS.src]}</span>`:''}</div>
- <div id="fsalert"></div><p class="fshint">Swipe a row to swap. Tap the outlined piece for sizes.</p><div id="fsrows"></div>
+ <p class="fshint">Tap the arrows, or swipe a band, to swap just that piece.</p><div class="fsst" id="fsst"></div>
+ <p class="fsnote mono">Pantaloons product photos · stacked preview</p>
+ <div class="fslook"><div class="mod" style="margin-bottom:0"><h2>This look</h2><span class="mono mute" id="fscount"></span></div><div id="fslist"></div><div id="fsacc"></div></div>
  <div class="ptools three fsacts" id="fsacts" role="group" aria-label="This look"></div></div>
- <div class="fsbar"><button class="fsshuf" data-act="fsshuffle" aria-label="Shuffle the unlocked rows">${ico('shuffle')}</button><div class="fssum" id="fssum" aria-live="polite"></div><button class="btn fill" data-act="fsshop" id="fsshop">Shop this look</button></div>`,after:fsDraw}};
-const fsCardH=(s,id,on)=>{if(!id)return `<button class="fsc fsnone${on?' on':''}" data-act="fspick" data-s="${s}" data-id="" aria-label="No ${s==='bot'?'bottom':s==='acc'?'accessory':'footwear'}"><div class="ph">None</div><span class="m"><b>${s==='bot'?'No bottom':s==='acc'?'No accessory':'No footwear'}</b><small>Skip it</small></span></button>`;
- const p=byId[id];const tag=FS.src==='wardrobe'&&fsOwned().has(id)?'Yours':PARTNER.includes(p.b)?'Partner':'';
- return `<button class="fsc${on?' on':''}" data-act="fspick" data-s="${s}" data-id="${id}" aria-label="${esc(p.n)} by ${esc(p.b)}, ${inr(p.p)}">${ph(p,`${tag?`<i class="fstag">${tag}</i>`:''}<i class="fslk">${ico('lock')}</i><i class="fsoos" hidden></i>`)}<span class="m"><b>${esc(p.n)}</b><small><em>${inr(p.p)}</em> · ${esc(p.b)}</small></span></button>`};
-const fsRowH=([s,l])=>{const st=G(),o=FS.opts[FS.g][s],real=o.filter(Boolean),lk=!!st.lock[s],one=fsOne();
- const sub=s==='bot'&&one&&real.length?`Optional with a ${one.t==='dresses'?'dress':'set'}`:real.length?`${real.length} piece${real.length>1?'s':''}`:'';
- const head=`<div class="fsrh"><h2>${l}${sub?`<span>${sub}</span>`:''}</h2><div class="fsrha">${s==='shoe'?`<button class="fslock" data-act="fsshoes">Remove</button>`:''}${real.length>0?`<button class="fslock" data-act="fslock" data-v="${s}" aria-pressed="${lk}" aria-label="${lk?'Unlock':'Lock'} ${l.toLowerCase()}">${ico(lk?'lock':'unlock')}${lk?'Locked':'Lock'}</button>`:''}</div></div>`;
- if(!real.length)return `<section class="fsrow" data-s="${s}">${head}<div class="fsempty">No ${FSGL[FS.g]} ${l.toLowerCase()} in this edit yet.${s==='acc'&&FS.opts[FS.g].shoe.length?' Footwear finishes this look instead.':''}</div></section>`;
- return `<section class="fsrow${lk?' locked':''}" data-s="${s}" aria-label="${l}">${head}<div class="fstrack" data-s="${s}">${o.map(id=>fsCardH(s,id,id===st.sel[s])).join('')}</div><div class="fsfix" data-fix="${s}" hidden></div></section>`};
+ <div class="fsbar"><button class="fsshuf" data-act="fsshuffle" aria-label="Shuffle the look">${ico('shuffle')}</button><div class="fssum" id="fssum" aria-live="polite"></div><button class="btn fill" data-act="fsshop" id="fsshop">Shop this look</button></div>`,after:fsDraw}};
+/* one band: the selected piece's photo cropped to the band, arrows in the side gutters */
+const fsBandH=([b,l,h])=>{const st=G(),o=FS.opts[FS.g][b],id=st.sel[b],i=o.indexOf(id),n=o.length;
+ const p=id?byId[id]:null;const shirt=byId[st.sel.shirt];
+ const src=p||(b==='jacket'?shirt:null);const y=p?(FSY[p.id]??50):(shirt?70:50);
+ const img=src&&IM[src.img]?`background-image:url(${IM[src.img]});background-position:50% ${y}%`:'';
+ return `<section class="fsb fsb-${b}${b==='shoe'?' fsfit':''}" data-b="${b}" style="height:${h}%" aria-label="${l}: ${p?esc(p.n):'none'}">
+ <button class="fsbi" data-act="fsqv" data-id="${id||''}" style="${img}" aria-label="${p?esc(p.n)+', '+inr(p.p)+'. Open quick view':'No '+l.toLowerCase()}">${!p&&b==='jacket'?'<span class="fsbnone mono">No jacket</span>':''}</button>
+ <span class="fsbl mono">${l} · ${String(i+1).padStart(2,'0')} / ${String(n).padStart(2,'0')}</span>${p&&fsOos(id)?`<span class="fsbo mono">${fsSize(id)} sold out</span>`:''}
+ <button class="fsar l" data-act="fsprev" data-v="${b}" aria-label="Previous ${l.toLowerCase()}"${n<2?' disabled':''}>${ico('back')}</button><button class="fsar r" data-act="fsnext" data-v="${b}" aria-label="Next ${l.toLowerCase()}"${n<2?' disabled':''}>${ico('back')}</button></section>`};
 const fsDraw=()=>{const g=FS.g;fsSetup(g);
  $('#fstabs').innerHTML=FSG.map(([k,l])=>`<button role="tab" data-act="fsg" data-v="${k}" class="${k===g?'on':''}" aria-selected="${k===g}">${l}</button>`).join('');
- $('#fsrows').innerHTML=fsRows().map(fsRowH).join('')+(!G().shoes&&FS.opts[g].shoe.length?`<button class="fsadd" data-act="fsshoes">${ico('shoe')}Add a footwear row</button>`:'');
- $$('.fstrack').forEach(tr=>{const s=tr.dataset.s;const i=FS.opts[g][s].indexOf(G().sel[s]);tr.scrollLeft=Math.max(0,i)*fsStep(tr);let raf=0;
-  tr.onscroll=()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;fsSettle(tr)})}});
- fsUpd()};
-const fsStep=tr=>{const c=tr.children;return c.length>1?c[1].offsetLeft-c[0].offsetLeft:114};
-const fsSettle=tr=>{const s=tr.dataset.s,o=FS.opts[FS.g][s];const i=Math.max(0,Math.min(o.length-1,Math.round(tr.scrollLeft/fsStep(tr))));
- if(o[i]===G().sel[s])return;G().sel[s]=o[i];[...tr.children].forEach((c,j)=>c.classList.toggle('on',j===i));
- if(s==='top'){const r=$('.fsrow[data-s="bot"] .fsrh h2 span'),one=fsOne(),n=FS.opts[FS.g].bot.filter(Boolean).length;if(r)r.textContent=one?`Optional with a ${one.t==='dresses'?'dress':'set'}`:`${n} piece${n>1?'s':''}`}
- fsUpd()};
-const fsTo=(s,id,smooth)=>{const tr=$(`.fstrack[data-s="${s}"]`);const i=FS.opts[FS.g][s].indexOf(id);if(!tr||i<0)return;tr.scrollTo({left:i*fsStep(tr),behavior:smooth?'smooth':'auto'})};
+ $('#fsst').innerHTML=FSB[g].map(fsBandH).join('');fsSwipe();fsUpd()};
+const fsRedrawBand=(b,dir)=>{const el=$(`.fsb[data-b="${b}"]`);if(!el)return;const t=document.createElement('div');t.innerHTML=fsBandH(FSB[FS.g].find(x=>x[0]===b));const n=t.firstElementChild;
+ if(dir)n.querySelector('.fsbi').classList.add(dir>0?'in-r':'in-l');el.replaceWith(n);fsSwipe(n)};
+const fsStepB=(b,dir)=>{const o=FS.opts[FS.g][b];if(o.length<2)return;const i=o.indexOf(G().sel[b]);G().sel[b]=o[(i+dir+o.length)%o.length];fsRedrawBand(b,dir);if(b==='shirt'&&!G().sel.jacket)fsRedrawBand('jacket',0);fsUpd()};
+const fsSwipe=root=>{(root?[root]:$$('.fsb')).forEach(el=>{let x0=null,y0=0;
+ el.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
+ el.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.3){el.dataset.swiped=1;fsStepB(el.dataset.b,dx<0?1:-1)}},{passive:true})})};
+const fsRowH=b=>{const id=G().sel[b];if(!id)return '';const p=byId[id],one=sizesOf(p).length<2,bad=fsOos(id);const tag=fsMine(id)?'Yours':PARTNER.includes(p.b)?'Partner':'';
+ const sw=bad?fsSwapFor(b):null,alt=bad?fsAlt(id):null;
+ return `<div class="fsli2"><button class="fsli2b" data-act="fsqv" data-id="${id}">${ph(p)}<span><span class="mono mute">${fsLabel(b)} · ${esc(p.b)}${tag?' · '+tag:''}</span><b>${esc(p.n)}</b><small>${inr(p.p)} · ${one?'One size':'Size '+fsSize(id)}</small></span>${ico('arrow')}</button>
+ ${bad?`<div class="fsfix"><p><b>Size ${fsSize(id)} is sold out.</b>${sw?` The ${lc(byId[sw].n)} is in your size.`:''}</p><div>${sw?`<button class="link" data-act="fsswap" data-s="${b}" data-id="${sw}">Swap it in</button>`:''}${alt?`<button class="link" data-act="fsalt" data-id="${id}" data-v="${alt}">Take ${alt} instead</button>`:''}</div></div>`:''}</div>`};
 const fsUpd=()=>{if(!$('#fssum'))return;const ids=fsIds(),buy=fsBuy(),ps=buy.map(id=>byId[id]),mine=ids.length-buy.length;const tot=ps.reduce((a,p)=>a+p.p,0),mrp=ps.reduce((a,p)=>a+(p.m||p.p),0),bad=ids.filter(fsOos);
  $('#fssum').innerHTML=`<small class="mono">${ids.length} piece${ids.length===1?'':'s'}${mine?` · ${mine} yours`:''}${bad.length?` · <span class="warn">${bad.length} sold out</span>`:''}</small><b>${inr(tot)}${mrp>tot?`<s>${inr(mrp)}</s>`:''}</b>`;
- $('#fsshop').disabled=!buy.length;
- $$('.fsc[data-id]').forEach(c=>{const id=c.dataset.id;if(!id)return;const o=c.querySelector('.fsoos');const x=fsOos(id);o.hidden=!x;o.textContent=x?fsSize(id)+' sold out':''});
- FSR.forEach(([s])=>{const f=$(`[data-fix="${s}"]`);if(!f)return;const id=G().sel[s];if(!id||!fsOos(id)){f.hidden=true;f.innerHTML='';return}
-  const sw=fsSwapFor(s),alt=fsAlt(id),p=byId[id];
-  f.innerHTML=`<p><b>Size ${fsSize(id)} is sold out</b> in the ${lc(p.n)}.${sw?` The ${lc(byId[sw].n)} is in your size.`:''}</p><div>${sw?`<button class="link" data-act="fsswap" data-s="${s}" data-id="${sw}">Swap it in</button>`:''}${alt?`<button class="link" data-act="fsalt" data-id="${id}" data-v="${alt}">Take ${alt} instead</button>`:''}</div>`;f.hidden=false});
- const other=FS.ids.filter(id=>byId[id].g!==FS.g),al=$('#fsalert');
- if(other.length){const g2=byId[other[0]].g,mm=other.filter(id=>byId[id].g===g2),lab=FSG.find(x=>x[0]===g2)[1];
-  al.innerHTML=`<div class="fsalert" role="status"><p><b>${mm.length} of your picks ${mm.length>1?'are':'is'} from ${lab}:</b> the ${andList(mm.map(id=>lc(byId[id].n)))}. Rows show one section at a time.</p><button class="link" data-act="fsg" data-v="${g2}">Switch to ${lab}</button></div>`}else al.innerHTML='';
+ $('#fsshop').disabled=!buy.length;$('#fscount').textContent=`${ids.length} piece${ids.length===1?'':'s'} · ${inr(tot)}`;
+ $('#fslist').innerHTML=[...FSB[FS.g].map(([b])=>b),'acc'].map(fsRowH).join('');
+ const ac=FS.opts[FS.g].acc.filter(Boolean);
+ $('#fsacc').innerHTML=ac.length?`<span class="mono mute fsacch">Finish it with</span><div class="fsaccr">${ac.map(id=>{const p=byId[id],on=G().sel.acc===id;return `<button class="fsac${on?' on':''}" data-act="fsacc" data-id="${id}" aria-pressed="${on}">${ph(p)}<small>${esc(p.n)}</small><i>${on?ico('check'):'+'}</i></button>`}).join('')}</div>`:'';
  const sv=ids.length&&S.fsSaved.some(l=>l.ids.join()===ids.join());
  $('#fsacts').innerHTML=`<button data-act="fstry">${ico('spark')}<span>Try on</span></button><button data-act="fssave" aria-pressed="${!!sv}">${ico(sv?'check':'hanger')}<span>${sv?'Saved':'Save to wardrobe'}</span></button><button data-act="fsask">${ico('chat')}<span>Ask AI about this look</span></button>`;
+ $$('.fsb').forEach(el=>{const id=G().sel[el.dataset.b];const o=el.querySelector('.fsbo');if(o&&!(id&&fsOos(id)))o.remove()});
  if($('#fssh'))fsSheetDraw()};
-const fsShuffle=()=>{const st=G(),g=FS.g,rows=fsRows().filter(([s])=>!st.lock[s]&&FS.opts[g][s].filter(Boolean).length);
- if(!rows.length){toast('Every row is locked. Unlock one to shuffle.');return}
- const pickR=(s,cur)=>{const o=FS.opts[g][s].filter(id=>id&&id!==cur);return o.length?o[Math.floor(Math.random()*o.length)]:cur};
- rows.forEach(([s])=>{if(s==='bot')return;st.sel[s]=pickR(s,st.sel[s])});
- if(rows.some(([s])=>s==='bot'))st.sel.bot=fsOne()&&Math.random()<.7?null:pickR('bot',st.sel.bot);
- const b=$('.fsshuf');b.classList.remove('spin');void b.offsetWidth;b.classList.add('spin');
- rows.forEach(([s])=>{const tr=$(`.fstrack[data-s="${s}"]`);if(tr)[...tr.children].forEach(c=>c.classList.toggle('on',(c.dataset.id||null)===st.sel[s]));fsTo(s,st.sel[s],true)});fsUpd()};
+const fsShuffle=()=>{const g=FS.g;FSB[g].forEach(([b])=>{const o=FS.opts[g][b].filter(id=>id!==G().sel[b]);if(o.length)G().sel[b]=o[Math.floor(Math.random()*o.length)]});
+ const bt=$('.fsshuf');bt.classList.remove('spin');void bt.offsetWidth;bt.classList.add('spin');FSB[g].forEach(([b])=>fsRedrawBand(b,1));fsUpd()};
 
 /* quick view and the "Shop this look" sheet */
 const fsSheet=(mode,id)=>{FS.sheet={mode,id};let el=$('#fssh');if(!el){el=document.createElement('div');el.id='fssh';el.className='fssh';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');
@@ -2091,7 +2142,7 @@ const fsSheetDraw=()=>{const el=$('#fssh');if(!el||!FS.sheet)return;const {mode,
   <div class="fsbtns"><button class="btn fill block" data-act="fsqadd" data-id="${id}">Add to bag · ${inr(p.p)}</button><button class="btn block${S.wish.has(id)?' on':''}" data-act="wish" data-id="${id}" aria-pressed="${S.wish.has(id)}">${ico('hanger')}Save to wardrobe</button><button class="btn block" data-act="fsqpdp" data-id="${id}">View full details</button></div>`}
  else{const ids=fsBuy(),mine=fsIds().length-ids.length,tot=ids.reduce((a,x)=>a+byId[x].p,0);el.setAttribute('aria-label','Shop this look');
   h=`<div class="fsshd"><h2>Shop this look</h2><button class="iconbtn" data-act="fsclose" aria-label="Close">${ico('x')}</button></div>${mine?`<p class="mono mute" style="margin:2px 0 4px">Your ${mine} wardrobe piece${mine>1?'s are':' is'} left out</p>`:''}
-  ${ids.map(x=>{const p=byId[x],one=sizesOf(p).length<2,bad=fsOos(x),s=fsSlot(p),sw=bad?fsSwapFor(s):null;
+  ${ids.map(x=>{const p=byId[x],one=sizesOf(p).length<2,bad=fsOos(x),s=fsBand(p),sw=bad?fsSwapFor(s):null;
    return `<div class="fsli">${ph(p)}<div><span class="mono mute">${esc(p.b)}</span><b>${esc(p.n)}</b><div class="pr">${inr(p.p)}${one?' · One size':''}</div>${one?'':fsSizesH(x,'fslsize')}
    ${bad?`<p class="errmsg" role="alert">${fsSize(x)} is sold out. Pick another size${sw?`, or <button class="link" data-act="fsswap" data-s="${s}" data-id="${sw}">swap in the ${lc(byId[sw].n)}</button>`:''}.</p>`:''}</div></div>`}).join('')}
   <div class="fstot"><span>${ids.length} piece${ids.length>1?'s':''}</span><span>${inr(tot)}</span></div>
@@ -2103,15 +2154,13 @@ const fsAct=(n,a)=>{const id=a.dataset.id,v=a.dataset.v;
  switch(n){
  case 'fsopen':fsOpen({ids:a.dataset.ids?a.dataset.ids.split(','):id?[id]:[],src:v||'home',lock:v==='pdp'?id:null});break;
  case 'fsg':if(FS.g!==v){FS.g=v;fsDraw();window.scrollTo(0,0)}break;
- case 'fspick':{const s=a.dataset.s,cur=G().sel[s]||'';if(id===cur){if(id)fsSheet('qv',id)}else if(G().lock[s])toast(`${FSR.find(x=>x[0]===s)[1]} are locked. Unlock the row to change it.`);else fsTo(s,id||null,true);break}
- case 'fslock':{const st=G();st.lock[v]=!st.lock[v];const row=$(`.fsrow[data-s="${v}"]`);row.classList.toggle('locked',st.lock[v]);const l=FSR.find(x=>x[0]===v)[1];
-  a.setAttribute('aria-pressed',st.lock[v]);a.setAttribute('aria-label',(st.lock[v]?'Unlock ':'Lock ')+l.toLowerCase());a.innerHTML=ico(st.lock[v]?'lock':'unlock')+(st.lock[v]?'Locked':'Lock');
-  if(st.lock[v]&&st.sel[v])toast(`Locked the ${lc(byId[st.sel[v]].n)}. Shuffle and scroll the rest.`);break}
  case 'fsshuffle':fsShuffle();break;
- case 'fsshoes':{const st=G();st.shoes=!st.shoes;fsDraw();if(st.shoes)setTimeout(()=>{const r=$('.fsrow[data-s="shoe"]');if(r)r.scrollIntoView({behavior:'smooth',block:'center'})},50);break}
- case 'fsswap':{const s=a.dataset.s;G().sel[s]=id;const tr=$(`.fstrack[data-s="${s}"]`);if(tr)[...tr.children].forEach(c=>c.classList.toggle('on',c.dataset.id===id));fsTo(s,id,true);fsUpd();toast(`Swapped in the ${lc(byId[id].n)}`);break}
- case 'fsalt':FS.size[id]=v;fsUpd();toast(`Size ${v} for the ${lc(byId[id].n)}`);break;
- case 'fsqsize':case 'fslsize':FS.size[id]=v;fsUpd();break;
+ case 'fsprev':case 'fsnext':fsStepB(v,n==='fsnext'?1:-1);break;
+ case 'fsqv':{const b=a.closest('.fsb');if(b&&b.dataset.swiped){delete b.dataset.swiped;break}if(id)fsSheet('qv',id);else if(b)fsStepB(b.dataset.b,1);break}
+ case 'fsacc':{const st=G();st.sel.acc=st.sel.acc===id?null:id;fsUpd();break}
+ case 'fsswap':{const b=a.dataset.s;G().sel[b]=id;if($(`.fsb[data-b="${b}"]`))fsRedrawBand(b,1);fsUpd();toast(`Swapped in the ${lc(byId[id].n)}`);break}
+ case 'fsalt':FS.size[id]=v;fsUpd();$$('.fsb').forEach(el=>fsRedrawBand(el.dataset.b,0));toast(`Size ${v} for the ${lc(byId[id].n)}`);break;
+ case 'fsqsize':case 'fslsize':FS.size[id]=v;fsUpd();$$('.fsb').forEach(el=>fsRedrawBand(el.dataset.b,0));break;
  case 'fsclose':fsSheetClose();break;
  case 'fsqadd':{const p=byId[id];if(fsOos(id)){const s=$('#fssh .sizes');if(s)s.classList.add('err');return}const sz=fsSize(id);addToBag(id,sz);fsSheetClose();toast(`Added the ${lc(p.n)}${sizesOf(p).length>1?', size '+sz:''}`,'View bag','bag');break}
  case 'fsqpdp':fsSheetKill();if(history.state&&history.state.fsq)location.replace('#product-'+id);else go('product-'+id);break;
