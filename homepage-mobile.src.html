@@ -86,6 +86,13 @@ input,select{font:inherit;color:inherit}
 /* cover */
 .cover{aspect-ratio:414/580;--c:#4a3a33}
 .cover .cap{position:absolute;left:var(--m);top:16px;right:var(--m);display:flex;justify-content:space-between;color:#fff;z-index:1}
+.cover::before{z-index:1;pointer-events:none}
+.cvtrack{position:absolute;inset:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.cvtrack::-webkit-scrollbar{display:none}
+.cvtrack>div{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;background-size:cover;background-position:center top}
+.cover .cap,.cover .hot,.cover .tag,.cover .big{z-index:2}
+.cover .big{pointer-events:none}
+.cover.off1 .hot,.cover.off1 .tag{display:none}
 .cover .big{position:absolute;left:var(--m);bottom:22px;width:calc(100% - 2*var(--m));height:auto;filter:brightness(0) invert(1)}
 .hot{position:absolute;width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.92);color:var(--ink);font:400 18px/26px var(--sans);text-align:center;box-shadow:0 0 0 5px rgba(255,255,255,.25)}
 .tag{position:absolute;background:#fff;padding:8px 10px;min-width:150px}
@@ -141,6 +148,9 @@ input,select{font:inherit;color:inherit}
 .fit{margin:20px var(--m) 0;border:1px solid var(--ink);display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px;padding:14px;width:calc(100% - 2*var(--m));text-align:left}
 .fit b{display:block;font:700 13px/1.2 var(--sans);text-transform:uppercase;letter-spacing:.02em}
 .fit p{font-size:12.5px;color:var(--mute);margin-top:3px}
+.fit.dark{background:var(--ink);color:#fff;border-color:var(--ink)}
+.fit.dark p{color:rgba(255,255,255,.72)}
+.fit.dark .ico{color:#fff}
 .look{background:#0d0d0d;color:#fff;margin-top:40px;padding:44px 0 40px;position:relative}
 .look .side{position:absolute;top:50%;font:400 10px/1 var(--serif);letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.7);white-space:nowrap}
 .look .side.l{left:22px;transform:translate(-50%,-50%) rotate(-90deg)}
@@ -358,6 +368,7 @@ input,select{font:inherit;color:inherit}
 .cats5 button{display:grid;justify-items:center;gap:8px;font:600 9.5px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase}
 .cats5 .sqi{width:100%;aspect-ratio:1;display:grid;place-items:center;border:1px solid var(--line)}
 .cats5 button:first-child .sqi{background:var(--ink);color:#fff;border-color:var(--ink)}
+.cats5 .sqi.img{background-size:cover;background-position:center;border-color:transparent}
 .brandgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:0 var(--m)}
 .brandgrid button{min-height:80px;border:1px solid var(--line);display:grid;place-items:center;padding:10px;text-align:center;overflow:hidden}
 .brandgrid img{max-width:78%;max-height:40px;object-fit:contain}
@@ -380,18 +391,18 @@ input,select{font:inherit;color:inherit}
 
 /* home: AI chat and call */
 .talk{margin-top:22px}
-.talkhead{display:flex;justify-content:space-between;align-items:center;padding-bottom:10px;border-bottom:1px solid var(--ink)}
+.talkhead{display:flex;align-items:center;padding-bottom:4px}
 .talkhead .mono{display:flex;align-items:center;gap:6px}
 .talkrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
-.talkrow button{display:grid;grid-template-columns:44px 1fr;gap:10px;align-items:center;padding:14px 0;text-align:left;border-bottom:1px solid var(--line)}
-.talkrow button:first-child{border-right:1px solid var(--line);padding-right:10px}
+.talkrow button{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:center;padding:12px 0 18px;text-align:left}
+.talkrow button:first-child{padding-right:10px}
 .talkrow button:last-child{padding-left:12px}
 .talkrow b{display:block;font:700 11.5px/1.2 var(--sans);text-transform:uppercase;letter-spacing:.04em}
 .talkrow span.s{display:block;font:400 10px/1.3 var(--mono);color:var(--mute);margin-top:3px}
 .talkrow .c{display:flex;align-items:center;gap:5px;font:600 10px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;text-decoration:underline;text-underline-offset:3px;margin-top:7px}
 .talkrow .c .ico{width:12px;height:12px}
 .av{position:relative;background-size:cover;background-position:center top}
-.askband{background:var(--grey);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:20px var(--m) 4px}
+.askband{background:var(--grey);border-top:1px solid var(--line);padding:20px var(--m) 4px}
 .askhead{display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:center;margin-bottom:14px}
 .askico{width:40px;height:40px;background:var(--ink);color:#fff;display:grid;place-items:center}
 .askico .ico{width:17px;height:17px}
@@ -860,6 +871,15 @@ body.fsnoscroll{overflow:hidden}
 .fsteaser .ph .shot{display:none}
 .fsteaser .ph:nth-child(3){opacity:1;outline:1.5px solid var(--ink);outline-offset:2px}
 .fsquiz{display:block;margin:6px auto 0;padding:14px 0;white-space:normal;text-align:center;line-height:1.5}
+#fshome{background:var(--ink);color:#fff;margin-top:0;padding-top:52px;padding-bottom:40px}
+#fshome .fsteaser{padding:10px 0 32px}
+#fshome .mute,#fshome .fslook .mono{color:rgba(255,255,255,.6)}
+#fshome .foldsub{color:rgba(255,255,255,.78)}
+#fshome .fsteaser .ph{opacity:.3}
+#fshome .fsteaser .ph:nth-child(3){opacity:1;outline:.75px solid rgba(255,255,255,.9);outline-offset:3px}
+#fshome .btn{border-color:#fff;color:#fff;background:transparent}
+#fshome .btn.fill{background:#fff;color:var(--ink)}
+#fshome .link{color:#fff}
 .fscur{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 var(--m);scroll-padding:0 var(--m);scrollbar-width:none}
 .fscur::-webkit-scrollbar{display:none}
 .fslook{flex:none;width:244px;scroll-snap-align:start;text-align:left}
@@ -1139,7 +1159,8 @@ body.fsnoscroll{overflow:hidden}
 <section data-m="1 · Home banner">
   <div class="ph cover" id="cover">
     <span class="shot" style="top:40px;left:var(--m);right:30%">Shot: campaign, woman on a garden lounger, embroidered top and linen skirt</span>
-    <div class="cap"><span class="mono">SS.2027 / The summer edit</span><span class="mono">01 / 04</span></div>
+    <div class="cvtrack" id="cvtrack"></div>
+    <div class="cap"><span class="mono">SS.2027 / The summer edit</span><span class="mono" id="cvnum">01 / 04</span></div>
     <button class="hot" style="left:44%;top:58%" data-act="hot" data-v="t1" aria-label="Show product">+</button>
     <button class="hot" style="left:52%;top:73%" data-act="hot" data-v="t2" aria-label="Show product">+</button>
     <div class="tag" id="t1" style="left:calc(44% + 34px);top:55%" data-go="product-p33"><span class="mono mute">Honey</span><b>Embroidered halter top</b><span>₹1,299</span></div>
@@ -1156,12 +1177,12 @@ body.fsnoscroll{overflow:hidden}
   <form class="chat" data-ask><svg class="ico" style="width:16px;height:16px"><use href="#i-search"/></svg><input type="text" placeholder="Try: a Goa trip under ₹3,000" aria-label="Ask the stylist" enterkeyhint="send"><button class="send" aria-label="Send"><svg class="ico" style="width:14px;height:14px"><use href="#i-up"/></svg></button></form>
   <div class="askchips"><button data-act="bot" data-q="What should I wear to a Diwali party?" data-send="1">What should I wear to a Diwali party?</button><button data-act="bot" data-q="Something for a party" data-send="1">Something for a party</button><button data-act="bot" data-q="A Goa trip under ₹3,000" data-send="1">A Goa trip under ₹3,000</button></div>
   <div class="talk">
-    <div class="talkhead"><span class="mono">Talk to an AI stylist</span><span class="mono mute"><i class="dot"></i> Online now</span></div>
+    <div class="talkhead"><span class="mono">Talk to an AI stylist</span></div>
     <div class="talkrow" id="talk"></div>
   </div>
 </section>
 
-<section class="fold" data-m="3 · Categories + Brands">
+<section class="fold" style="border-top:0" data-m="3 · Categories + Brands">
   <div class="gut" style="padding-bottom:18px"><span class="mono mute">Shop by</span><h2 class="disp" style="margin-top:10px">category<br>or brand</h2></div>
   <div class="mod">
     <div class="dtabs" role="tablist"><button role="tab" data-act="xtab" data-v="cats" aria-selected="true">Categories</button><button role="tab" data-act="xtab" data-v="brands" aria-selected="false">Brands</button></div>
@@ -1180,7 +1201,6 @@ body.fsnoscroll{overflow:hidden}
     </div>
   </div>
   <div class="grid2" id="discover"></div>
-  <div class="center"><button class="btn" data-go="explore">See all styles</button></div>
 </section>
 
 <section class="sec" data-m="5 · Make it work together" id="fshome"></section>
@@ -1190,7 +1210,7 @@ body.fsnoscroll{overflow:hidden}
     <h2 class="disp">still not sure<br>what to wear?</h2>
     <p class="foldsub">Let us help you choose and style it.</p>
   </div>
-  <button class="fit" data-go="builder-festive" style="margin:0 var(--m) 16px">
+  <button class="fit dark" data-go="builder-festive" style="margin:0 var(--m) 16px">
     <div><b>Build a look</b><p>One statement. Every detail considered.</p></div>
     <svg class="ico"><use href="#i-arrow"/></svg>
   </button>
@@ -1354,7 +1374,7 @@ const getF=k=>{
 
 /* ---------- homepage ---------- */
 const D={
- trend:[['Velvet hour','42 styles','ox','trend-velvet'],['Tissue & zari','36 styles','mustard','trend-zari'],['Quiet denim','58 styles','denim','trend-denim'],['Co-ords','31 styles','olive','trend-coords']],
+ trend:[['Velvet hour','42 styles','ox','dtrend-velvet'],['Tissue & zari','36 styles','mustard','dtrend-zari'],['Quiet denim','58 styles','denim','dtrend-denim'],['Co-ords','31 styles','olive','dtrend-coords']],
  occasion:[['Sangeet','48 looks','terra','occ-sangeet'],['Office','64 looks','stone','occ-office'],['Haldi','22 looks','mustard','occ-haldi'],['Weekend','70 looks','teal','occ-weekend']],
  mood:[['Soft & easy','40 looks','cream','mood-soft'],['Sharp','33 looks','char','mood-sharp'],['Bold colour','27 looks','plum','mood-bold'],['Old money','19 looks','camel','mood-oldmoney']]};
 const tileH=([n,c,t,i],cls='')=>`<div class="ph tile${cls}${IM[i]?' img':''}" style="--c:${T[t]}${bgOf(i)}" data-go="shop-${slug(n)}" role="link"><span class="shot">Shot: ${n.toLowerCase()} look</span><div class="lab"><b>${n}</b><span>${c}</span></div></div>`;
@@ -1364,12 +1384,23 @@ const L={own:[['Akkriti','Festive ethnic','terra'],['Annabelle','Dresses & eveni
 const drawL=k=>{S.ltab=k;const el=$('#labels');if(el)el.innerHTML=L[k].map(([n,k2,t])=>`<div class="ph" style="--c:${T[t]}" data-go="shop-brand-${slug(n)}" role="link"><span class="shot">Shot: ${k==='own'?'label campaign':'styled look, not a banner'}</span><div><span class="ed-k">${k2}</span><span class="ed-t">${n}</span></div></div>`).join('')};
 const PICKS=[['p15','Because you saved wide-leg denim','30 · in stock'],['p17','Because you like satin','M · 2 left'],['p2','You often pick deep tones','Not in M',1],['p25','Popular with people who share your style','32 · in stock']];
 const REELS=[{k:"Sangeet night",t:"The sangeet look",img:"occ-sangeet",c:"terra",ids:["p5","p24","p19","p21"],go:"builder-festive"},{k:"Velvet hour",t:"Deep velvet",img:"trend-velvet",c:"ox",ids:["p2","p19","p20","p21"],go:"builder-festive"},{k:"Sunday, slow",t:"Easy brunch",img:"occ-weekend",c:"teal",ids:["p8","p30","p23"],go:"builder-brunch"},{k:"Monday, sharpened",t:"Desk to dinner",img:"occ-office",c:"stone",ids:["p6","p31","p21"],go:"builder-work"},{k:"Old money",t:"Camel and cream",img:"mood-oldmoney",c:"camel",ids:["p12","p31","p20"],go:"builder-work"},{k:"Quiet denim",t:"Weekend denim",img:"trend-denim",c:"denim",ids:["p3","p32","p25"],go:"shop-quiet-denim"}];
+const initCover=()=>{const cv=$('#cover'),tr=$('#cvtrack');if(!cv||!tr)return;
+ const imgs=['cover','cover-2','cover-3','cover-4'].map(k=>IM[k]).filter(Boolean);if(!imgs.length)return;
+ cv.classList.add('img');tr.innerHTML=imgs.map(u=>`<div style="background-image:url(${u})"></div>`).join('');
+ const n=imgs.length,num=$('#cvnum'),pad=x=>String(x).padStart(2,'0');let i=0;
+ const set=k=>{i=k;if(num)num.textContent=`${pad(k+1)} / ${pad(n)}`;cv.classList.toggle('off1',k!==0)};set(0);
+ tr.addEventListener('scroll',()=>{const k=Math.round(tr.scrollLeft/tr.clientWidth);if(k!==i&&k>=0&&k<n)set(k)},{passive:true});
+ let hold=0;const pause=()=>{hold=Date.now()};['pointerdown','touchstart','wheel'].forEach(e=>tr.addEventListener(e,pause,{passive:true}));
+ clearInterval(window.__cvT);if(n<2)return;
+ window.__cvT=setInterval(()=>{if(!document.body.contains(tr)){clearInterval(window.__cvT);return}if(Date.now()-hold<6000)return;
+  tr.scrollTo({left:((i+1)%n)*tr.clientWidth,behavior:'smooth'})},4500);
+};
 const initHome=()=>{
  setModeUI();
- if(IM.cover){const cv=$('#cover');cv.classList.add('img');cv.style.backgroundImage=`url(${IM.cover})`}
+ initCover();
  if(S.order)$('#pinned').innerHTML=`<div class="ordcard" data-go="order" role="link"><div><span class="mono" style="opacity:.7">Order ${S.order.no}</span><b>${S.order.mode==='p'?'Ready for pickup at Phoenix store · show QR':'Arriving today by 8:30 pm · track'}</b></div>${ico('arrow')}</div>`;
  $('#talk').innerHTML=STYLISTS.map(s=>`<button data-go="call-${slug(s.n)}">${avH(s,'',1)}<div><b>${s.n}</b><span class="s">${s.n==='Emily'?'Occasion & ethnic':'Menswear & tailoring'}</span><span class="c">${ico('phone')}Call</span></div></button>`).join('');
- $('#x-cats').innerHTML=CATS.map(([n,i,g])=>`<button data-go="${g}"><span class="sqi">${ico(i)}</span>${n}</button>`).join('');
+ $('#x-cats').innerHTML=CATS.map(catH).join('');
  $('#x-brands').innerHTML=brandTiles();
  if(!D[S.dtab])S.dtab='trend';
  drawD(S.dtab);$$('[data-act="dtab"]').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===S.dtab));
@@ -1664,13 +1695,14 @@ const pgOrder=()=>{const o=S.order;if(!o)return {html:subh('Order')+empty('no or
  `<div class="sum" style="margin-top:20px"><div><span>${o.items} items</span><span>${inr(o.total)}</span></div><div><span>Greencard points earned</span><span>+${Math.floor(o.total/100)}</span></div></div><div class="gut" style="display:grid;gap:8px;margin-top:20px"><button class="btn fill block" data-go="home">Continue shopping</button><button class="btn block" data-go="wardrobe">See it in your wardrobe</button></div>`}};
 
 const OCC=[["Wedding guest","trend-zari","camel"],['Weekend casual','occ-weekend','teal'],['Workwear','occ-office','stone'],['Festive','occ-sangeet','terra'],['Everyday essentials','mood-soft','cream'],['Trending now','trend-coords','olive']];
+const catH=([n,i,g])=>{const u=IM['cat-'+n.toLowerCase()];return `<button data-go="${g}">${u?`<span class="sqi img" style="background-image:url(${u})"></span>`:`<span class="sqi">${ico(i)}</span>`}${n}</button>`};
 const CATS=[['All','grid','shop-all'],['Tops','shirt','shop-tops'],['Bottoms','trousers','shop-bottomwear'],['Shoes','shoe','shop-footwear'],['Extras','bag','shop-accessories']];
 const BRANDCHIPS=['Honey','Annabelle','Peregrine','SF Jeans','Rangmanch','Ajile','People','Bare Denim'];
 /* placeholder wordmarks; swap for real logo files when supplied (IM['brand-<slug>']) */
 const brandTiles=()=>BRANDCHIPS.map(b=>{const s=slug(b);return `<button data-go="shop-brand-${s}" aria-label="${b}">${IM['brand-'+s]?`<img src="${IM['brand-'+s]}" alt="">`:`<span class="bl bl-${s}">${b}</span>`}</button>`}).join('');
 const pgExplore=()=>({html:subh('Explore')+head('Find your inspiration','whatever your mood, make it you','A style for every plan, and every unplanned moment.')+
  `<section><div class="mod"><div class="dtabs" role="tablist"><button role="tab" data-act="xtab" data-v="cats" aria-selected="true">Categories</button><button role="tab" data-act="xtab" data-v="brands" aria-selected="false">Brands</button></div><button class="link" data-go="shop-all">See all</button></div>
- <div id="x-cats" class="cats5">${CATS.map(([n,i,g])=>`<button data-go="${g}"><span class="sqi">${ico(i)}</span>${n}</button>`).join('')}</div>
+ <div id="x-cats" class="cats5">${CATS.map(catH).join('')}</div>
  <div id="x-brands" class="brandgrid" hidden>${brandTiles()}</div></section>
  <section class="sec"><div class="mod"><h2>Occasion edits</h2><button class="link" data-go="shop-all">Explore all</button></div><div class="grid2">${OCC.map(([n,i,t])=>`<div class="ph tile t45${IM[i]?' img':''}" style="--c:${T[t]}${bgOf(i)}" data-go="shop-${slug(n)}" role="link"><span class="shot">Shot: ${n.toLowerCase()}</span><div class="lab"><b>${n} ${ico('arrow')}</b></div></div>`).join('')}</div></section>
  <section class="sec"><div class="mod"><h2>Discover</h2><div class="dtabs" role="tablist">${['trend','occasion','mood'].map(k=>`<button role="tab" data-act="dtab" data-v="${k}" aria-selected="${S.dtab===k}">${k}</button>`).join('')}</div></div><div class="grid2" id="discover"></div></section>
